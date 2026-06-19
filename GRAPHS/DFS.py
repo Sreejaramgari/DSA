@@ -1,0 +1,19 @@
+#dfs
+def dfs(graph, node, visited):
+    visited.add(node)
+    print(node, end = " ")
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['D'],
+    'D': []    
+}
+
+#Example
+visited = set()
+dfs(graph, 'A', visited)
